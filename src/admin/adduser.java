@@ -243,6 +243,8 @@ public class adduser extends javax.swing.JFrame {
         String ty = jTextField3.getText().trim();
         String stat = jTextField4.getText().trim();
 
+        
+
         if (username.isEmpty() || em.isEmpty() || pass.isEmpty() || ty.isEmpty() || stat.isEmpty()) {
             JOptionPane.showMessageDialog(null, "All fields are required!");
             return;
@@ -264,9 +266,9 @@ public class adduser extends javax.swing.JFrame {
 
         try {
             String hash = db.hashPassword(pass);
-            String sql = "INSERT INTO account (username, email, pass, type, status) VALUES (?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO account (username, email, pass, type, status, image) VALUES (?, ?, ?, ?, ?, ?)";
 
-            db.addRecord(sql, username, em, hash, ty, stat);
+            db.addRecord(sql, username, em, hash, ty, stat, "src/image/profile.png");
 
             JOptionPane.showMessageDialog(null, "Account Successfully Registered!");
 
