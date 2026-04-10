@@ -46,7 +46,9 @@ public class config {
             try (ResultSet rs = pst.executeQuery()) {
                 if (rs.next()) {
                     value = rs.getString(1);
-                    if (value == null) value = "0";
+                    if (value == null) {
+                        value = "0";
+                    }
                 }
             }
         } catch (SQLException e) {
@@ -96,7 +98,9 @@ public class config {
             StringBuilder hexString = new StringBuilder();
             for (byte b : hashedBytes) {
                 String hex = Integer.toHexString(0xff & b);
-                if (hex.length() == 1) hexString.append('0');
+                if (hex.length() == 1) {
+                    hexString.append('0');
+                }
                 hexString.append(hex);
             }
             return hexString.toString();
@@ -155,4 +159,5 @@ public class config {
             label.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/profile.png")));
         }
     }
+
 }

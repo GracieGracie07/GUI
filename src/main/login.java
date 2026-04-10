@@ -167,7 +167,6 @@ public class login extends javax.swing.JFrame {
 
         String hash = db.hashPassword(pass);
         String sql = "SELECT * FROM account WHERE email = ? AND pass = ?";
-
         List<Map<String, Object>> check = db.fetchRecords(sql, em, hash);
 
         if (check.isEmpty()) {
@@ -178,6 +177,7 @@ public class login extends javax.swing.JFrame {
             String stat = user.get("status").toString();
             String email = user.get("email").toString();
             String type = user.get("type").toString();
+
             if (stat.equals("PENDING")) {
                 JOptionPane.showMessageDialog(null, "Account is pending. Please contact admin for approval.");
                 email1.setText("");
@@ -185,30 +185,32 @@ public class login extends javax.swing.JFrame {
             } else {
                 JOptionPane.showMessageDialog(null, "Hello " + name + "!\nLOGIN SUCCESS!");
 
+                int currentUserId = Integer.parseInt(user.get("ID").toString());
+                UserSession.setU_id(currentUserId);
+                UserSession.setU_name(name);
+                UserSession.setU_email(email);
+                UserSession.setU_type(type);
+                UserSession.setU_status(stat);
+                UserSession.setImagePath(user.get("image").toString());
+
+                try {
+                    String logSql = "INSERT INTO activity_logs (ID, login_time, s_status) VALUES (?, datetime('now','localtime'), 'Online')";
+                    db.addRecord(logSql, currentUserId);
+                } catch (Exception e) {
+                    System.out.println("Error recording log: " + e.getMessage());
+                }
+
                 if (type.equals("Admin")) {
-                    UserSession.setU_id(Integer.parseInt(user.get("ID").toString()));
-                    UserSession.setU_name(user.get("username").toString());
-                    UserSession.setU_email(user.get("email").toString());
-                    UserSession.setU_type(user.get("type").toString());
-                    UserSession.setU_status(user.get("status").toString());
-                    UserSession.setImagePath(user.get("image").toString());
                     Admindashboard addashFrame = new Admindashboard();
                     addashFrame.setVisible(true);
                     addashFrame.setLocationRelativeTo(null);
                 } else if (type.equals("Staff")) {
-                    UserSession.setU_id(Integer.parseInt(user.get("ID").toString()));
-                    UserSession.setU_name(user.get("username").toString());
-                    UserSession.setU_email(user.get("email").toString());
-                    UserSession.setU_type(user.get("type").toString());
-                    UserSession.setU_status(user.get("status").toString());
-                    UserSession.setImagePath(user.get("image").toString());
                     Staffdashboard staffdash = new Staffdashboard();
                     staffdash.setVisible(true);
                     staffdash.setLocationRelativeTo(null);
                 }
                 this.dispose();
             }
-
         }
     }//GEN-LAST:event_registerActionPerformed
 
